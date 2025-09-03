@@ -29,3 +29,11 @@ export const MethodWithoutBody = {
   HEAD: RequestMethods.HEAD,
   OPTIONS: RequestMethods.OPTIONS
 } as const;
+
+export const DebugLevels = {
+  OFF: { text: "off", value: 0 },
+  ERROR: { text: "error", value: 1 },
+  WARN: { text: "warn", value: 2 },
+  INFO: { text: "info", value: 3 },
+  DEBUG: { text: "debug", value: 4 },
+} as const;

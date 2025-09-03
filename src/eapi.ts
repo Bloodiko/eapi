@@ -20,7 +20,7 @@ export class EAPI {
 
   accessEndpoint<R extends string, T>(
     route: { endpoint: R; routeParams: ExtractRouteParams<R>; },
-    data: AccessEndpointData = { method: RequestMethods.GET },
+    data: AccessEndpointData<T> = { method: RequestMethods.GET },
     options?: Options,
   ): Promise<ResponsePromise<T>> {
     const authAddSpace = this.auth.authType !== AuthTypes.CUSTOM ? ' ' : '';

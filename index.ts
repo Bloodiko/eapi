@@ -13,9 +13,19 @@ type Todo = {
   userId: number;
 };
 
+type Post = {
+  userId: number;
+  id: number;
+  title: string;
+  body: string;
+}
+
 console.time("API Call");
-api.accessEndpoint<"/todos/:id", Todo>({ endpoint: "/todos/:id", routeParams: { id: "1" } }).then(response => {
-  console.log(response);
+await api.accessEndpoint<"/todos/:id", Todo>({ endpoint: "/todos/:id", routeParams: { id: "1" } }).then(response => {
   response.json().then(data => console.log(data.title)).catch(err => console.error(err));
   console.timeEnd("API Call");
 });
+
+await api.accessEndpoint<"/posts/:id",Post>({ endpoint: "/posts/:id", routeParams: { id: "1" }}, { method: "PATCH", body: { title: "Updated Title" } }).then(async response => {
+  console.log(await response.json())
+})
