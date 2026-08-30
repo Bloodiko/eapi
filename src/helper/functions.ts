@@ -19,8 +19,8 @@ function responseDebug(kyResponsePromise: ResponsePromise) {
   });
 }
 
-export async function accessEndpoint<R extends string,T>(
-  route: { endpoint: R; routeParams: ExtractRouteParams<R>; },
+export async function accessEndpoint<T,R extends string>(
+  route: { endpoint: R; routeParams: ExtractRouteParams<R>; baseURL: string },
   data: AccessEndpointData<T> = {method: RequestMethods.GET},
   authString: string|null = null,
   options?: Options,

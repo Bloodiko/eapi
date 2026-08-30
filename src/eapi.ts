@@ -26,11 +26,10 @@ export class EAPI {
     const authAddSpace = this.auth.authType !== AuthTypes.CUSTOM ? ' ' : '';
     const authString = this.auth.authType === AuthTypes.NONE ? null : `${this.auth.authType}${authAddSpace}${this.auth.authValue}`
 
-    const endpoint = new URL(route.endpoint, this.baseUrl).href as R;
-
     return accessEndpoint<R,T>({
-      endpoint,
-      routeParams: route.routeParams
+      endpoint: route.endpoint,
+      routeParams: route.routeParams,
+      baseURL: this.baseUrl.href,
     }, data, authString, options);
   }
 
